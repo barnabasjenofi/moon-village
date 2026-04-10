@@ -1,0 +1,182 @@
+:root {
+    --bg-dark: #000000;
+    --text-light: #f5f5f7;
+    --text-muted: #86868b;
+    --accent-blue: #2997ff;
+    --glass-bg: rgba(20, 20, 22, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+/* Scroll Progress Bar */
+.scroll-progress {
+    position: fixed; top: 0; left: 0; width: 0%; height: 3px;
+    background: var(--accent-blue); z-index: 9999;
+    box-shadow: 0 0 10px var(--accent-blue);
+}
+
+/* Glass Navigation */
+.glass-nav {
+    position: fixed; top: 1rem; left: 50%; transform: translateX(-50%);
+    display: flex; justify-content: space-between; align-items: center;
+    width: 90%; max-width: 1000px; padding: 1rem 2rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    z-index: 1000;
+}
+.logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; letter-spacing: 1px;}
+.logo svg { width: 20px; height: 20px; color: var(--text-light); }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a { color: var(--text-light); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.3s; }
+.nav-links a:hover { color: var(--accent-blue); }
+
+/* Glass Cards Component */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative; height: 100vh;
+    display: flex; justify-content: center; align-items: center; text-align: center;
+    overflow: hidden;
+}
+.hero-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+    transform-origin: center center; z-index: -1;
+    /* Image injected via JS or fallback here */
+}
+.hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);
+}
+.hero-content { z-index: 10; max-width: 800px; padding: 0 2rem; }
+.hero-content h1 { font-size: 5rem; font-weight: 700; letter-spacing: -2px; margin-bottom: 1rem; }
+.hero-content p { font-size: 1.5rem; color: var(--text-muted); font-weight: 300;}
+
+/* Fade in animations */
+.fade-in-up { opacity: 0; transform: translateY(30px); animation: fadeInUp 1s ease forwards; }
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.6s; }
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+.scroll-indicator {
+    margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; color: var(--text-muted);
+}
+.arrow-down {
+    width: 20px; height: 20px; border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted);
+    transform: rotate(45deg); animation: bounce 2s infinite;
+}
+@keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0) rotate(45deg); } 40% { transform: translateY(10px) rotate(45deg); } }
+
+/* Parallax Buffer */
+.descent-buffer { height: 100vh; }
+
+/* Surface Map Section */
+.surface-section { height: 200vh; position: relative; }
+.sticky-container {
+    position: sticky; top: 0; height: 100vh; width: 100%;
+    overflow: hidden; display: flex; justify-content: center; align-items: center;
+}
+.surface-map-wrapper {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    transform-origin: center center;
+}
+.surface-map {
+    width: 100%; height: 100%; background-size: cover; background-position: center;
+    position: relative; opacity: 0; transition: opacity 0.5s;
+}
+
+/* Floating Info Panel */
+.floating-panel {
+    position: absolute; bottom: 3rem; left: 3rem; max-width: 350px; padding: 2rem; z-index: 50;
+    opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;
+}
+.floating-panel.visible { opacity: 1; transform: translateY(0); }
+.floating-panel h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.floating-panel p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.5;}
+.base-telemetry { display: flex; flex-direction: column; gap: 0.8rem; }
+.tel-item { display: flex; justify-content: space-between; font-size: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;}
+.tel-item span { color: var(--text-muted); }
+.tel-item strong { color: var(--accent-blue); font-family: monospace; }
+
+/* Interactive Hotspots */
+.hotspot {
+    position: absolute; background: transparent; border: none; cursor: pointer; outline: none; z-index: 100;
+    transform: translate(-50%, -50%); transition: transform 0.3s;
+}
+.hotspot:hover { transform: translate(-50%, -50%) scale(1.1); }
+.hotspot-core {
+    display: block; width: 16px; height: 16px; background: var(--text-light); border-radius: 50%;
+    box-shadow: 0 0 15px 2px rgba(255, 255, 255, 0.8); position: relative;
+}
+.hotspot-core::after {
+    content: ''; position: absolute; top: -10px; left: -10px; right: -10px; bottom: -10px;
+    border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5);
+    animation: ripple 2s infinite linear;
+}
+@keyframes ripple { from { transform: scale(0.5); opacity: 1; } to { transform: scale(2.5); opacity: 0; } }
+
+.hotspot-label {
+    position: absolute; top: 120%; left: 50%; transform: translateX(-50%); white-space: nowrap;
+    background: var(--glass-bg); backdrop-filter: blur(10px); padding: 0.4rem 0.8rem;
+    border-radius: 8px; font-size: 0.75rem; font-weight: 600; border: 1px solid var(--glass-border);
+    opacity: 0; pointer-events: none; transition: opacity 0.3s; pointer-events: none;
+}
+.hotspot:hover .hotspot-label { opacity: 1; }
+
+/* Modal Overlay */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    z-index: 2000; display: flex; justify-content: center; align-items: center;
+    opacity: 0; visibility: hidden; transition: opacity 0.4s;
+}
+.modal-overlay.active { opacity: 1; visibility: visible; }
+
+.modal-content {
+    width: 90%; max-width: 900px; display: flex; flex-direction: row; gap: 0; overflow: hidden;
+    transform: scale(0.95); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.modal-overlay.active .modal-content { transform: scale(1); }
+
+.modal-image { width: 50%; min-height: 400px; background-size: cover; background-position: center; border-right: 1px solid var(--glass-border);}
+.modal-text { width: 50%; padding: 3rem; display: flex; flex-direction: column; justify-content: center; position: relative;}
+
+.close-btn {
+    position: absolute; top: 1.5rem; right: 1.5rem; background: rgba(255,255,255,0.1); border: none;
+    width: 32px; height: 32px; border-radius: 50%; color: white; font-size: 1.2rem; cursor: pointer;
+    display: flex; justify-content: center; align-items: center; transition: background 0.2s; z-index: 10;
+}
+.close-btn:hover { background: rgba(255,255,255,0.3); }
+
+.modal-text h2 { font-size: 2rem; margin-bottom: 0.5rem; letter-spacing: -0.5px;}
+.modal-badge { display: inline-block; padding: 0.3rem 0.8rem; background: rgba(41, 151, 255, 0.2); color: var(--accent-blue); border-radius: 12px; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.5rem;}
+.modal-text p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 2rem;}
+
+.system-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 1px solid var(--glass-border); padding-top: 1.5rem;}
+.stat-item { display: flex; flex-direction: column; }
+.stat-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.2rem;}
+.stat-item strong { font-size: 1.2rem; font-family: monospace; }
+
+@media (max-width: 768px) {
+    .modal-content { flex-direction: column; }
+    .modal-image { width: 100%; height: 250px; min-height: auto; border-right: none; border-bottom: 1px solid var(--glass-border);}
+    .modal-text { width: 100%; padding: 2rem; }
+}

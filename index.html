@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunar Horizon | App Showcase</title>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav">
+        <div class="logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                <path d="M2 12h20"></path>
+            </svg>
+            <span>LUNAR HORIZON</span>
+        </div>
+        <div class="nav-links">
+            <a href="#hero">Orbit</a>
+            <a href="#surface">Surface Base</a>
+            <a href="#systems">Systems</a>
+        </div>
+    </nav>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="info-modal">
+        <div class="modal-content glass-card">
+            <button class="close-btn" id="close-modal">×</button>
+            <div class="modal-image" id="modal-img-container"></div>
+            <div class="modal-text">
+                <h2 id="modal-title">System Title</h2>
+                <div class="modal-badge" id="modal-badge">Operational Status</div>
+                <p id="modal-desc">System description goes here.</p>
+                
+                <div class="system-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Capacity</span>
+                        <strong id="modal-stat1">--</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Efficiency</span>
+                        <strong id="modal-stat2">--</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <!-- AI Generated Orbital View Background -->
+        <div class="hero-bg" id="hero-background"></div>
+        <div class="hero-content">
+            <h1 class="fade-in-up">The New Frontier</h1>
+            <p class="fade-in-up delay-1">Explore Artemis Base Camp at the Lunar South Pole.</p>
+            <div class="scroll-indicator fade-in-up delay-2">
+                <span>SCROLL TO DESCEND</span>
+                <div class="arrow-down"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transition Space -->
+    <div class="descent-buffer"></div>
+
+    <!-- Surface Interactive Map Section -->
+    <section class="surface-section" id="surface">
+        <div class="sticky-container">
+            <!-- AI Generated Top-Down Base Map -->
+            <div class="surface-map-wrapper">
+                <div class="surface-map" id="surface-background">
+                    
+                    <!-- Interactive Hotspots -->
+                    <button class="hotspot pulse-ring" data-target="habitat" style="top: 45%; left: 65%;">
+                        <span class="hotspot-core"></span>
+                        <div class="hotspot-label">Biosphere Habitats</div>
+                    </button>
+                    
+                    <button class="hotspot pulse-ring" data-target="power" style="top: 40%; left: 25%;">
+                        <span class="hotspot-core"></span>
+                        <div class="hotspot-label">Solar Array</div>
+                    </button>
+
+                    <button class="hotspot pulse-ring" data-target="landing" style="top: 55%; left: 35%;">
+                        <span class="hotspot-core"></span>
+                        <div class="hotspot-label">Landing Pads</div>
+                    </button>
+
+                    <button class="hotspot pulse-ring" data-target="isru" style="top: 25%; left: 55%;">
+                        <span class="hotspot-core"></span>
+                        <div class="hotspot-label">ISRU Water Plant</div>
+                    </button>
+
+                    <button class="hotspot pulse-ring" data-target="swarm" style="top: 80%; left: 55%;">
+                        <span class="hotspot-core"></span>
+                        <div class="hotspot-label">Swarm Robotics</div>
+                    </button>
+
+                </div>
+            </div>
+            
+            <!-- Floating Data Panel -->
+            <div class="floating-panel glass-card">
+                <h3>South Pole Operations</h3>
+                <p>Welcome to the surface. Click the glowing telemetry nodes on the map to inspect critical base infrastructure.</p>
+                <div class="base-telemetry">
+                    <div class="tel-item">
+                        <span>Temperature</span>
+                        <strong>-130°C</strong>
+                    </div>
+                    <div class="tel-item">
+                        <span>Radiation</span>
+                        <strong>Nominal</strong>
+                    </div>
+                    <div class="tel-item">
+                        <span>Crew</span>
+                        <strong>14 Active</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
